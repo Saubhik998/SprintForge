@@ -1,0 +1,10 @@
+digraph Mutation {
+ graph [rankdir=TB,bgcolor=white,pad=.3,label="Move task | Atomic update and live collaboration",labelloc=t,fontsize=20,fontname="Arial"];
+ node [shape=box,style="rounded,filled",fillcolor="#eef2ff",color="#5147d9",fontname="Arial"]; edge [fontname="Arial",fontsize=10];
+ Start [label="Drag card or choose Move\nSend task ID, target, If-Match"];
+ Auth [shape=diamond,label="Session + membership\n+ role valid?"]; Deny [label="401 / 403 / 404",fillcolor="#fee2e2"];
+ Valid [shape=diamond,label="Domain and version valid?"]; Bad [label="422 / 409\nRefetch on conflict",fillcolor="#fee2e2"];
+ CAS [shape=diamond,label="Mongo CAS\nRole + version match?"]; Conflict [label="Recheck authorization\n409 or deny",fillcolor="#fee2e2"];
+ Commit [label="Persist board + activity + inbox\nIncrement version",fillcolor="#dcfce7"]; Send [label="HTTP response + SignalR\nWorkspaceChanged(version)"]; Refetch [label="Other authorized clients refetch"];
+ Start -> Auth; Auth -> Deny [label="No"]; Auth -> Valid [label="Yes"]; Valid -> Bad [label="No"]; Valid -> CAS [label="Yes"]; CAS -> Conflict [label="No"]; CAS -> Commit [label="Yes"]; Commit -> Send -> Refetch;
+}

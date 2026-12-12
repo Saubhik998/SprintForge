@@ -1,0 +1,5 @@
+digraph Auth {
+ graph [rankdir=TB,label="Account and invite flow",labelloc=t,fontsize=22,fontname="Arial",pad=.3]; node [shape=box,style="rounded,filled",fillcolor="#eef2ff",color="#5147d9",fontname="Arial"]; edge [fontname="Arial",fontsize=10];
+ Register [label="Register unique email + password"]; Hash [label="Hash password → users"]; Login [label="Login with credentials + CSRF"]; Valid [shape=diamond,label="Credentials valid?"]; Deny [label="Generic 401",fillcolor="#fee2e2"]; Cookie [label="Session hash stored in Mongo\nHttpOnly cookie returned"]; Invite [label="Owner creates private invite\nRecipient signs in + submits token"]; Match [shape=diamond,label="Email / hash / expiry / role match?"]; Reject [label="Reject invite",fillcolor="#fee2e2"]; Member [label="Atomic membership add\nConsume invite",fillcolor="#dcfce7"]; Workspace [label="Authorized private board"];
+ Register -> Hash -> Login -> Valid; Valid -> Deny [label="No"]; Valid -> Cookie [label="Yes"]; Cookie -> Invite -> Match; Match -> Reject [label="No"]; Match -> Member [label="Yes"]; Member -> Workspace;
+}

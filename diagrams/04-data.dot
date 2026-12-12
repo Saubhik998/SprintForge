@@ -1,0 +1,5 @@
+digraph Data {
+ graph [rankdir=LR,label="MongoDB | Bounded workspace aggregate",labelloc=t,fontsize=22,fontname="Arial",pad=.3]; node [shape=box,style="rounded,filled",fillcolor="#eef2ff",color="#5147d9",fontname="Arial"]; edge [fontname="Arial",fontsize=10];
+ Users [label="users\nemailNormalized unique\npasswordHash"]; Sessions [label="sessions\ntokenHash unique\nexpiresAt TTL"]; W [label="workspaces\n_id • version • owner\n12 MiB max",fillcolor="#dcfce7"]; Members [label="members + invites"]; Board [label="board\ncolumn task IDs + tasks"]; Comments [label="embedded comments"]; Sprints [label="sprints + completed metrics"]; Events [label="activity + per-user inbox"];
+ Sessions -> Users [label="userId"]; W -> Users [label="member userId"]; W -> Members; W -> Board -> Comments; W -> Sprints; W -> Events;
+}

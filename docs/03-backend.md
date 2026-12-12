@@ -1,0 +1,26 @@
+# 3. Backend architecture
+
+Use a single ASP.NET Core API, organized by responsibilities, not a network of microservices.
+- SprintForge.Api: endpoints/controllers, authentication, middleware, SignalR hub, HTTP DTOs.
+- SprintForge.Application: workspace/task/sprint use cases, authorization policies, validation, repository interfaces.
+- SprintForge.Domain: aggregate, workflow rules, value objects, event types; pure logic.
+- SprintForge.Infrastructure: MongoDB repositories, sessions, hashing, startup index creation.
+- UnitTests and IntegrationTests projects.
+
+Prefer dependency injection, async I/O, CancellationToken propagation, nullable reference types, typed configuration and explicit DTO mapping. Avoid generic repositories and needless abstractions. Use Microsoft.Extensions.Logging structured logs with correlation IDs; never log passwords, session tokens or invite links. Return RFC 9457-style ProblemDetails with status, code, traceId; no stack traces in production. Input length and collection limits enforced server-side. UTC instants (ISO 8601), ObjectId strings validated at boundary, opaque task IDs; never trust client-supplied author or timestamps.
+
+## Use cases
+Auth service normalizes email (trim/lowercase), validates password, hashes with PasswordHasher<User>; login uses generic failure, rate limit per IP and account, issue fresh random session. User repository unique normalized email index. Session repository persists hash only, expiration and user ID.
+Workspace service creates owner membership and initialized empty board in one document. Authenticated user lists only memberships. Admin manages ordinary members; only owner promotes/demotes admins, archives workspace, transfers ownership if implemented. Cannot remove last owner; omit ownership transfer UI for MVP.
+Task service verifies assignee membership, length, valid status, sprint association; create unique key via workspace counter. Change board order by task ID and destination column/index; validate against current board. Comment author derived from session. Archive prevents future edits. Sprints enforce one active sprint and valid dates. Snapshot metrics on completion, move incomplete tasks out of completed sprint. Dashboard is a read model computed from snapshot and current tasks.
+
+## Atomic concurrency
+Use one bounded workspace aggregate document containing members, pending invites, board/tasks, comments, sprints, activity and notifications. MongoDB standalone supports single-document atomic mutations. Each workspace has monotonic version. Read snapshot, validate domain, construct update (or replacement) filtered on _id, expected version, non-archived state and actor membership/role (invite acceptance instead filters matching unconsumed invite hash). Increment version; append activity and any notification in the same atomic write. If matched count 0, recheck authorization first, then return 409 version_conflict with current version only to authorized users. Never overwrite client snapshot or silently retry a stale drag. Cap document at 12 MiB via actual BSON byte count, below MongoDB limit; reject further growth with 422 workspace_capacity. Limit tasks 200, comments 20/task, members 30, invites 30, sprints 50, activity 500, notifications 500. Trim oldest activity/notifications explicitly; retain task and sprint history. One process only initially, no multi-document transaction. Archive workspace frees no space; optional export/delete later.
+
+## Real-time
+Hub /hubs/workspaces requires valid session. JoinWorkspace(workspaceId) reads membership; connect using cookie; clients may never broadcast. After acknowledged Mongo write, publish WorkspaceChanged {workspaceId, version} to workspace group; no raw task data. Group membership is a transport subscription, NOT authorization. Track connection IDs for workspace/user in singleton registry, remove revoked member connections, expire/revoke session and abort connections where possible. On each hub call revalidate session/membership; configure connection expiry. Group removal can race with queued event; event is an opaque invalidation, never contains task content. Client refetch uses fresh authorization; no access to data following removal. SignalR failures do not roll back committed changes; log and clients eventually recover via reconnect/focus. Use one replica until implementing distributed coordination/backplane.
+
+## Health
+GET /health/live checks process only; /health/ready checks database ping (short timeout), returns 503 when unavailable. Public health never returns connection strings, diagnostics or accounts. Startup validates options and creates required indexes. Graceful shutdown stops accepting new requests.
+
+Notification rules: when assigning a task to a different member, notify the new assignee unless actor is the assignee. When posting a comment, notify the task's assignee and prior commenters who are current members, excluding the actor; deduplicate recipients. The MVP does not parse @mentions, so remove mention UI until implemented. Mark-read updates only actor's records and version; avoid generating an activity event for read receipts. On member removal, clear their active task assignments and pending private notifications atomically, retain historical comments/actor IDs.

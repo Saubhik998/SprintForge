@@ -1,0 +1,6 @@
+digraph SprintForge {
+ graph [rankdir=LR,bgcolor="#ffffff",pad=.3,label="SprintForge | System architecture",labelloc=t,fontsize=23,fontname="Arial"];
+ node [shape=box, style="rounded,filled",fillcolor="#eef2ff",color="#5147d9",fontname="Arial",margin=.15]; edge [color="#64748b",fontname="Arial",fontsize=10];
+ A [label="Alice\nBrowser"]; B [label="Bob\nBrowser"]; UI [label="React + TypeScript\nVite dev / nginx prod"]; API [label="ASP.NET Core\nREST • Auth • Domain"]; HUB [label="SignalR hub\nVersion invalidation"]; DB [shape=cylinder,label="MongoDB\nUsers • Sessions • Workspaces",fillcolor="#dcfce7",color="#087f68"];
+ A -> UI; B -> UI; UI -> API [label="HTTP + cookie + CSRF"]; UI -> HUB [label="WebSocket",dir=both]; API -> DB [label="Scoped read / atomic CAS",dir=both]; API -> HUB [label="After commit"];
+}

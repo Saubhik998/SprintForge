@@ -1,0 +1,36 @@
+# Managed or separately authenticated MongoDB; no public MongoDB port.
+services:
+  backend:
+    image: ${BACKEND_IMAGE:?set immutable image}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Mongo__ConnectionString: ${MONGO_URI:?set authenticated Mongo URI}
+      Mongo__Database: sprintforge_prod
+      App__AllowedOrigin: ${APP_ORIGIN:?set HTTPS origin}
+      App__TrustedProxy: 172.30.51.3
+    networks:
+      app:
+        ipv4_address: 172.30.51.2
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:5080/health/ready"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+  frontend:
+    image: ${FRONTEND_IMAGE:?set immutable image}
+    restart: unless-stopped
+    ports: ["127.0.0.1:8080:8080"]
+    volumes:
+      - ./nginx.deploy.conf:/etc/nginx/conf.d/default.conf:ro
+    networks:
+      app:
+        ipv4_address: 172.30.51.3
+    depends_on:
+      backend:
+        condition: service_healthy
+networks:
+  app:
+    ipam:
+      config:
+        - subnet: 172.30.51.0/24

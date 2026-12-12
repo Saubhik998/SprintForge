@@ -1,0 +1,4 @@
+# Replace domain; run Caddy on host; private beta access control required.
+sprintforge.example.com {
+    reverse_proxy 127.0.0.1:8080
+}

@@ -1,0 +1,5 @@
+digraph Release {
+ graph [rankdir=TB,label="Delivery pipeline | Local first",labelloc=t,fontsize=22,fontname="Arial",pad=.3]; node [shape=box,style="rounded,filled",fillcolor="#eef2ff",color="#5147d9",fontname="Arial"]; edge [fontname="Arial",fontsize=10];
+ Code [label="Implement native app"]; Tests [label="Unit + integration + browser E2E\nReal local MongoDB"]; Gate [shape=diamond,label="Pass?"]; Fix [label="Fix actual failures",fillcolor="#fee2e2"]; Docker [label="Docker Compose smoke"]; CI [label="GitHub CI: frontend / backend / E2E"]; Publish [label="Manual publish\nImmutable SHA images"]; Prod [label="HTTPS private beta / approved host\nAuthenticated MongoDB"]; Verify [label="Production smoke + backup + rollback",fillcolor="#dcfce7"];
+ Code -> Tests -> Gate; Gate -> Fix [label="No"]; Fix -> Code; Gate -> Docker [label="Yes"]; Docker -> CI -> Publish -> Prod -> Verify;
+}

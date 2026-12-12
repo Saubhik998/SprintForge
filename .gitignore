@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+deploy.env
+node_modules/
+dist/
+bin/
+obj/
+TestResults/
+coverage/
+playwright-report/
+test-results/
+.vs/
+.idea/
+*.user
+.tools/
+artifacts/

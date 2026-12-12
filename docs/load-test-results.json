@@ -1,0 +1,268 @@
+{
+  "status": "PASS",
+  "runId": "0a1b7423d0e14e7d96cbaa496c39dc7a",
+  "startedAt": "2026-12-12T07:24:33.789Z",
+  "completedAt": "2026-12-12T07:28:54.962Z",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "cpu": "11th Gen Intel(R) Core(TM) i5-11400H @ 2.70GHz",
+    "logicalProcessors": 12,
+    "totalRamGiB": 15.727836608886719,
+    "minimumFreeRamGiB": 0.8628387451171875,
+    "node": "v24.24.0",
+    "browsers": "160.0.8195.19",
+    "apiBuild": "Release/net10.0",
+    "frontend": "Built React application through Vite preview proxy",
+    "transport": "WebSockets",
+    "topology": "One laptop: load generator, browsers, API and standalone MongoDB; loopback HTTP; no TLS or WAN",
+    "apiCpuBefore": {
+      "CPU": 12.609375,
+      "WorkingSet64": 156876800,
+      "PeakWorkingSet64": 156876800
+    },
+    "apiCpuAfter": {
+      "CPU": 58.859375,
+      "WorkingSet64": 135974912,
+      "PeakWorkingSet64": 171749376
+    }
+  },
+  "configuration": {
+    "users": 30,
+    "protocolClients": 27,
+    "realBrowserWitnesses": 3,
+    "initialTasks": 30,
+    "targetWritesPerSecond": 1,
+    "steadySecondsRequested": 120,
+    "steadyDurationMs": 121922.13,
+    "backgroundReadEndpointsPerUser": 3,
+    "backgroundReadIntervalMs": 2000,
+    "observerDebounceMs": 80,
+    "burstRounds": 5,
+    "securityLimitsUnchanged": true
+  },
+  "steady": {
+    "writeAccepted": {
+      "count": 120,
+      "minMs": 8.24,
+      "p50Ms": 12.49,
+      "p95Ms": 50.31,
+      "p99Ms": 87.83,
+      "maxMs": 230.13
+    },
+    "writeConflict": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "reads": {
+      "count": 16302,
+      "minMs": 5.43,
+      "p50Ms": 120.93,
+      "p95Ms": 365.91,
+      "p99Ms": 523.88,
+      "maxMs": 893.59
+    },
+    "signalROtherUsers": {
+      "count": 3480,
+      "minMs": 5.97,
+      "p50Ms": 11.13,
+      "p95Ms": 46.36,
+      "p99Ms": 92.25,
+      "maxMs": 231.24
+    },
+    "dataAvailableAllUsers": {
+      "count": 3600,
+      "minMs": 148.68,
+      "p50Ms": 250.29,
+      "p95Ms": 537.79,
+      "p99Ms": 793.99,
+      "maxMs": 1093.18
+    },
+    "renderedBrowserWitnesses": {
+      "count": 360,
+      "minMs": 141.25,
+      "p50Ms": 171.3,
+      "p95Ms": 340.24,
+      "p99Ms": 452.99,
+      "maxMs": 518.15
+    }
+  },
+  "burst": {
+    "writeAccepted": {
+      "count": 5,
+      "minMs": 30.78,
+      "p50Ms": 37.15,
+      "p95Ms": 105.49,
+      "p99Ms": 105.49,
+      "maxMs": 105.49
+    },
+    "writeConflict": {
+      "count": 145,
+      "minMs": 34.59,
+      "p50Ms": 103.44,
+      "p95Ms": 339.31,
+      "p99Ms": 509.89,
+      "maxMs": 512.81
+    },
+    "reads": {
+      "count": 460,
+      "minMs": 8.85,
+      "p50Ms": 285.72,
+      "p95Ms": 542.64,
+      "p99Ms": 548.69,
+      "maxMs": 552.44
+    },
+    "signalROtherUsers": {
+      "count": 145,
+      "minMs": 22.46,
+      "p50Ms": 35.42,
+      "p95Ms": 103.5,
+      "p99Ms": 109.43,
+      "maxMs": 110.4
+    },
+    "dataAvailableAllUsers": {
+      "count": 150,
+      "minMs": 219.69,
+      "p50Ms": 432.57,
+      "p95Ms": 682.97,
+      "p99Ms": 691.18,
+      "maxMs": 692.75
+    },
+    "renderedBrowserWitnesses": {
+      "count": 15,
+      "minMs": 228.02,
+      "p50Ms": 268.1,
+      "p95Ms": 537.22,
+      "p99Ms": 537.22,
+      "maxMs": 537.22
+    }
+  },
+  "readBurst": {
+    "writeAccepted": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "writeConflict": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "reads": {
+      "count": 30,
+      "minMs": 29.38,
+      "p50Ms": 39.47,
+      "p95Ms": 48.16,
+      "p99Ms": 48.62,
+      "maxMs": 48.62
+    },
+    "signalROtherUsers": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "dataAvailableAllUsers": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    },
+    "renderedBrowserWitnesses": {
+      "count": 0,
+      "minMs": null,
+      "p50Ms": null,
+      "p95Ms": null,
+      "p99Ms": null,
+      "maxMs": null
+    }
+  },
+  "bursts": [
+    {
+      "round": 1,
+      "attempted": 30,
+      "accepted": 1,
+      "conflicts": 29,
+      "elapsedMs": 429.4156999999832
+    },
+    {
+      "round": 2,
+      "attempted": 30,
+      "accepted": 1,
+      "conflicts": 29,
+      "elapsedMs": 799.7191000000166
+    },
+    {
+      "round": 3,
+      "attempted": 30,
+      "accepted": 1,
+      "conflicts": 29,
+      "elapsedMs": 519.2135000000126
+    },
+    {
+      "round": 4,
+      "attempted": 30,
+      "accepted": 1,
+      "conflicts": 29,
+      "elapsedMs": 597.5994999999821
+    },
+    {
+      "round": 5,
+      "attempted": 30,
+      "accepted": 1,
+      "conflicts": 29,
+      "elapsedMs": 554.843200000003
+    }
+  ],
+  "counts": {
+    "measuredRequests": 17062,
+    "acceptedSaves": 125,
+    "expectedSignalREvents": 3750,
+    "missingSignalREvents": 0,
+    "expectedDataObservations": 3750,
+    "missingDataObservations": 0,
+    "expectedBrowserRenders": 375,
+    "missingBrowserRenders": 0,
+    "unexpectedResponses": 0,
+    "setup429Responses": 2
+  },
+  "setupThrottle": [
+    {
+      "operation": "/api/auth/register",
+      "at": "2026-12-12T07:24:37.331Z",
+      "waitMs": 61000
+    },
+    {
+      "operation": "/api/workspaces/:id/invites",
+      "at": "2026-12-12T07:25:41.628Z",
+      "waitMs": 61000
+    }
+  ],
+  "unexpectedResponses": [],
+  "faults": [],
+  "methodology": [
+    "Requests use real registration, login cookies, CSRF, invitations and MongoDB; no API, DB or WebSocket mock and no security-limit changes.",
+    "27 protocol clients (at default size) mirror the real 80 ms debounce and workspace/inbox/list refetch. Three real React browser sessions measure visible task titles.",
+    "Thirty readers each request workspace, dashboard and inbox every two seconds in addition to normal real-time invalidation refetches.",
+    "Sustained edits are paced at one per second across users. Bursts start all users from the identical workspace version; conflicts are not retried.",
+    "Latency starts immediately before the authenticated mutation request. Browser rendering includes delivery of the DOM-observer callback to the automation runner. This is not WAN or 30-renderer-device testing.",
+    "p50/p95/p99 use nearest-rank percentiles. Missing observations and unexpected statuses fail the test."
+  ],
+  "cleanup": {
+    "isolatedDatabaseDropped": true,
+    "childProcessesStopped": true
+  }
+}

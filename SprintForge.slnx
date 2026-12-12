@@ -1,0 +1,13 @@
+<Solution>
+  <Folder Name="/backend/" />
+  <Folder Name="/backend/src/">
+    <Project Path="backend/src/SprintForge.Api/SprintForge.Api.csproj" />
+    <Project Path="backend/src/SprintForge.Application/SprintForge.Application.csproj" />
+    <Project Path="backend/src/SprintForge.Domain/SprintForge.Domain.csproj" />
+    <Project Path="backend/src/SprintForge.Infrastructure/SprintForge.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/backend/tests/">
+    <Project Path="backend/tests/SprintForge.IntegrationTests/SprintForge.IntegrationTests.csproj" />
+    <Project Path="backend/tests/SprintForge.UnitTests/SprintForge.UnitTests.csproj" />
+  </Folder>
+</Solution>

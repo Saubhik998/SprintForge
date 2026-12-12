@@ -1,0 +1,38 @@
+name: Publish release images
+on:
+  workflow_dispatch:
+    inputs:
+      local_tests_passed:
+        description: 'Native and container acceptance tests passed'
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  frontend:
+    uses: ./.github/workflows/frontend-ci.yml
+  backend:
+    uses: ./.github/workflows/backend-ci.yml
+  integration:
+    uses: ./.github/workflows/integration-ci.yml
+  publish:
+    if: inputs.local_tests_passed && github.ref == 'refs/heads/main'
+    needs: [frontend, backend, integration]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish immutable images
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build -t "ghcr.io/$owner/sprintforge-backend:sha-$GITHUB_SHA" -f backend/Dockerfile .
+          docker build -t "ghcr.io/$owner/sprintforge-frontend:sha-$GITHUB_SHA" frontend
+          docker push "ghcr.io/$owner/sprintforge-backend:sha-$GITHUB_SHA"
+          docker push "ghcr.io/$owner/sprintforge-frontend:sha-$GITHUB_SHA"
